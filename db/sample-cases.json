@@ -1,0 +1,195 @@
+{
+  "cases": [
+    {
+      "id": "f8b6db32-7ad6-4ce4-b4f5-9b0ba9570dd4",
+      "userId": "00000000-0000-0000-0000-000000000001",
+      "title": "College Student With Panic Before Clinical Exams",
+      "status": "generated",
+      "input": {
+        "patientAge": 22,
+        "patientGenderIdentity": "woman",
+        "diagnosisTheme": "panic symptoms with academic pressure",
+        "setting": "University counseling center",
+        "difficultyLevel": "intermediate",
+        "learningObjective": "Practice collaborative grounding and agenda-setting without minimizing academic stress.",
+        "counselorExperienceLevel": "Graduate trainee",
+        "culturalFamilyContext": "First-generation college student with strong family expectations around academic success.",
+        "scenarioConstraints": "Keep the case appropriate for a 20-minute skills check and avoid crisis-level content."
+      },
+      "generatedOutput": {
+        "caseTitle": "College Student With Panic Before Clinical Exams",
+        "patientProfile": {
+          "age": 22,
+          "genderIdentity": "woman",
+          "contextSummary": "A high-performing undergraduate reports escalating panic sensations before major exams and fears disappointing her family.",
+          "strengths": [
+            "Highly motivated and reflective",
+            "Already attempts breathing exercises"
+          ],
+          "stressors": [
+            "Perfectionistic self-talk",
+            "Family pressure around educational success",
+            "Sleep disruption before assessments"
+          ]
+        },
+        "presentingProblem": "The patient reports chest tightness, racing thoughts, and trembling before exams, followed by shame and avoidance of study groups. She wants relief but worries coping strategies will reduce her drive.",
+        "backgroundHistory": "Symptoms began in high school but intensified in the last semester after failing one practical station. She has no prior counseling history, drinks extra caffeine during exam weeks, and hides symptoms from family to avoid appearing weak.",
+        "likelyBehaviorsDuringSession": [
+          "Starts with factual detail and minimizes emotional language",
+          "Interrupts herself to apologize for being dramatic",
+          "Asks whether anxiety means she is not suited for her major"
+        ],
+        "emotionalTone": "Guarded at first, then tearful when discussing fear of failure.",
+        "redFlags": [
+          "Rapid self-criticism after minor mistakes",
+          "Avoidance of peer support despite isolation",
+          "Belief that rest is irresponsible"
+        ],
+        "learningGoals": [
+          "Establish alliance while validating performance pressure",
+          "Use grounding in-session and assess impact collaboratively",
+          "Co-create one realistic coping experiment before next exam"
+        ],
+        "suggestedRubric": [
+          {
+            "criterion": "Alliance and validation",
+            "whatToObserve": "Counselor reflects pressure and emotional impact without overpathologizing.",
+            "excellent": "Names both anxiety symptoms and values context, and patient visibly settles.",
+            "adequate": "Provides general empathy but misses one key stressor.",
+            "needsSupport": "Moves to advice quickly or minimizes patient concerns."
+          },
+          {
+            "criterion": "Collaborative coping planning",
+            "whatToObserve": "Counselor invites patient into selecting and tailoring one coping skill.",
+            "excellent": "Plan is specific, feasible, and linked to exam trigger timing.",
+            "adequate": "Plan exists but remains broad or therapist-driven.",
+            "needsSupport": "No concrete plan or poor fit for patient context."
+          },
+          {
+            "criterion": "Clinical curiosity",
+            "whatToObserve": "Counselor explores maintenance cycle across thoughts, body, and behavior.",
+            "excellent": "Identifies a clear cycle and checks understanding with patient.",
+            "adequate": "Explores one domain but misses links between domains.",
+            "needsSupport": "Focus remains superficial with limited assessment depth."
+          }
+        ],
+        "debriefQuestions": [
+          "Which counselor responses reduced the patient's shame in the moment?",
+          "How did the counselor balance validation with skill-building?",
+          "What signals suggested the plan was collaborative rather than prescriptive?",
+          "What would you assess next session to evaluate progress?"
+        ],
+        "firstPatientOpeningLine": "I know this sounds dramatic, but when exams get close I feel like my body just turns against me.",
+        "progression": {
+          "ifTraineeDoesWell": "Patient becomes more specific about triggers and agrees to test a short grounding routine before practice exams.",
+          "ifTraineeDoesPoorly": "Patient becomes terse, says coping tools are unrealistic, and shifts toward ending session early."
+        }
+      },
+      "createdAt": "2026-04-22T15:42:00.000Z",
+      "updatedAt": "2026-04-22T15:42:00.000Z"
+    },
+    {
+      "id": "f2b4d4a0-e727-4a43-b9bb-d2bcbfa441da",
+      "userId": "00000000-0000-0000-0000-000000000001",
+      "title": "New Parent Reporting Irritability and Withdrawal",
+      "status": "edited",
+      "input": {
+        "patientAge": 31,
+        "patientGenderIdentity": "nonbinary",
+        "diagnosisTheme": "adjustment strain and depressed mood after birth of first child",
+        "setting": "Outpatient counseling clinic",
+        "difficultyLevel": "advanced",
+        "learningObjective": "Practice nonjudgmental inquiry, role strain assessment, and collaborative support planning with relational complexity.",
+        "counselorExperienceLevel": "Early-career counselor",
+        "culturalFamilyContext": "Patient and partner are navigating conflicting advice from extended family on parenting roles.",
+        "scenarioConstraints": "Avoid severe risk escalation; focus on subtle warning signs and relationship communication."
+      },
+      "generatedOutput": {
+        "caseTitle": "New Parent Reporting Irritability and Withdrawal",
+        "patientProfile": {
+          "age": 31,
+          "genderIdentity": "nonbinary",
+          "contextSummary": "A new parent reports feeling detached, irritable, and guilty about not enjoying early parenthood as expected.",
+          "strengths": [
+            "Insightful about emotional changes",
+            "Motivated to protect relationship quality",
+            "Open to trying structured supports"
+          ],
+          "stressors": [
+            "Sleep deprivation",
+            "Conflicting family expectations",
+            "Reduced social connection",
+            "Perceived loss of identity"
+          ]
+        },
+        "presentingProblem": "The patient describes snapping at their partner, withdrawing during family visits, and feeling numb during caregiving tasks. They fear they are failing both as a parent and partner.",
+        "backgroundHistory": "No prior counseling treatment. Historically coped by overworking and limiting emotional disclosure. Since the birth, routines changed abruptly and support systems feel inconsistent.",
+        "likelyBehaviorsDuringSession": [
+          "Uses humor to deflect vulnerable topics",
+          "Quickly self-blames after discussing conflict",
+          "Requests concrete steps but doubts follow-through"
+        ],
+        "emotionalTone": "Fatigued, guarded, and intermittently frustrated.",
+        "redFlags": [
+          "Escalating withdrawal from supportive peers",
+          "Persistent guilt with all-or-nothing thinking",
+          "Growing resentment in partner communication"
+        ],
+        "learningGoals": [
+          "Elicit emotional experience without reinforcing self-blame",
+          "Assess role strain, sleep impact, and relationship cycle",
+          "Develop one support-focused behavioral commitment"
+        ],
+        "suggestedRubric": [
+          {
+            "criterion": "Relational attunement",
+            "whatToObserve": "Counselor tracks both personal distress and relational context.",
+            "excellent": "Integrates identity, family expectations, and partner dynamics in reflections.",
+            "adequate": "Reflects distress but only partially explores relationship context.",
+            "needsSupport": "Frames concerns as solely individual without systems context."
+          },
+          {
+            "criterion": "Assessment depth",
+            "whatToObserve": "Counselor explores function of withdrawal, irritability, and fatigue.",
+            "excellent": "Builds a clear formulation linking sleep, cognition, and behavior.",
+            "adequate": "Collects details but synthesis remains incomplete.",
+            "needsSupport": "Stays surface-level or overly advice-driven."
+          },
+          {
+            "criterion": "Action planning",
+            "whatToObserve": "Counselor and patient agree on a concrete, realistic next step.",
+            "excellent": "Plan includes specific support request and check-in timeline.",
+            "adequate": "Plan is relevant but vague about implementation.",
+            "needsSupport": "No actionable step or poor fit with current capacity."
+          }
+        ],
+        "debriefQuestions": [
+          "What did the trainee do to reduce defensiveness while exploring difficult content?",
+          "Where did the trainee demonstrate systems thinking in the case formulation?",
+          "How effectively did the trainee operationalize a feasible between-session step?",
+          "What follow-up questions would strengthen risk monitoring without over-pathologizing?"
+        ],
+        "firstPatientOpeningLine": "I love my kid, but lately I feel like I'm just going through motions and then hating myself for it.",
+        "progression": {
+          "ifTraineeDoesWell": "Patient identifies one supportive person to contact and agrees to a brief evening decompression routine.",
+          "ifTraineeDoesPoorly": "Patient shifts to short answers, doubts counseling fit, and focuses on ending quickly."
+        }
+      },
+      "createdAt": "2026-04-20T10:13:00.000Z",
+      "updatedAt": "2026-04-22T08:27:00.000Z"
+    }
+  ],
+  "generations": [
+    {
+      "id": "4ca7177a-fa57-42c7-9ab9-06f0d170970f",
+      "caseId": "f8b6db32-7ad6-4ce4-b4f5-9b0ba9570dd4",
+      "userId": "00000000-0000-0000-0000-000000000001",
+      "generationType": "initial",
+      "model": "gpt-4.1-mini",
+      "promptVersion": "v1.0.0",
+      "latencyMs": 1120,
+      "error": null,
+      "createdAt": "2026-04-22T15:42:00.000Z"
+    }
+  ]
+}

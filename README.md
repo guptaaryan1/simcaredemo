@@ -1,36 +1,126 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SimCare MVP
 
-## Getting Started
+SimCare is a full-stack MVP for generating realistic counseling training scenarios for an AI voice agent.
 
-First, run the development server:
+## Stack
+
+- Next.js 16 App Router (requested Next.js 15+ App Router conventions)
+- TypeScript (strict)
+- Tailwind CSS v4
+- shadcn-style UI primitives (`components/ui`)
+- Supabase-ready storage with latest SSR client patterns (`@supabase/ssr`)
+- OpenAI API (strict JSON schema output)
+
+## Features
+
+- Landing page (`/`) with startup-style hero design matching the provided color direction.
+- Dashboard (`/dashboard`) with case cards, status badges, empty states, and summary stats.
+- New case workflow (`/cases/new`) with structured form, Zod validation, loading states, and server-side generation.
+- Case detail/editor (`/cases/[id]`) with tabs:
+  - Overview
+  - Patient
+  - Rubric
+  - Debrief
+  - Raw JSON
+- Actions:
+  - Save
+  - Regenerate section (`debriefQuestions`, `suggestedRubric`, `firstPatientOpeningLine`)
+  - Duplicate
+  - Delete
+- Toast feedback for success/error.
+- Loading skeletons and global error boundary.
+
+## Project Structure
+
+- `src/app` - routes, pages, API handlers
+- `src/components` - UI + feature components
+- `src/lib` - schemas, AI generation, data access, actions
+- `src/types` - shared TypeScript types
+- `db` - Supabase schema, seed SQL, and local sample data
+
+## Environment
+
+Copy `.env.example` to `.env.local`:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.example .env.local
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Required for generation:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `OPENAI_API_KEY`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Optional:
 
-## Learn More
+- `OPENAI_MODEL` (default `gpt-4.1-mini`)
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+- `SUPABASE_SECRET_KEY` (server-only)
+- `DEMO_USER_ID`
 
-To learn more about Next.js, take a look at the following resources:
+Legacy fallback env names are still supported:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `SUPABASE_URL`
+- `SUPABASE_SERVICE_ROLE_KEY`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+If Supabase env vars are missing, the app uses local file storage at `db/local-data.json` seeded from `db/sample-cases.json`.
+If Supabase env vars are present but tables are not created yet, the app automatically falls back to local storage until schema is applied.
 
-## Deploy on Vercel
+## Bun Commands
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+bun install
+bun dev
+bun run lint
+bun run build
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Open [http://localhost:3000](http://localhost:3000).
+
+## Supabase Setup
+
+Run SQL in this order:
+
+1. `db/schema.sql`
+2. `db/seed.sql` (optional sample row)
+
+Tables created:
+
+- `users`
+- `cases`
+- `case_generations`
+
+Each `cases` row stores:
+
+- `id`
+- `user_id`
+- `title`
+- `status`
+- `input_fields` (JSONB)
+- `generated_output` (JSONB)
+- `created_at`
+- `updated_at`
+
+## AI Generation Details
+
+- OpenAI calls run server-side only.
+- Strict JSON schema output enforced via `response_format: json_schema`.
+- Output is validated with Zod before saving.
+- Regeneration endpoints support partial section refresh with context continuity.
+- Errors from malformed JSON / API failures return safe user-facing messages.
+
+## API Endpoints
+
+- `PATCH /api/cases/[id]` - save full case edits
+- `DELETE /api/cases/[id]` - delete case
+- `POST /api/cases/[id]/duplicate` - duplicate case
+- `POST /api/cases/[id]/regenerate` - regenerate selected section
+
+## Notes
+
+- Auth is intentionally skipped for MVP; a demo user id is used server-side.
+- Includes modern Supabase utility clients in `src/lib/supabase`:
+  - `browser.ts` (`createBrowserClient`)
+  - `server.ts` (`createServerClient` + cookies)
+  - `admin.ts` (server-only secret/admin client)
+- Schema includes RLS policies and indexes aligned with Supabase/Postgres best-practice guidance.

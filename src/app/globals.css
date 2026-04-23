@@ -1,26 +1,58 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f3f3f8;
+  --foreground: #26295f;
+  --card: #ffffff;
+  --card-foreground: #26295f;
+  --popover: #ffffff;
+  --popover-foreground: #26295f;
+  --primary: #4f3eff;
+  --primary-foreground: #ffffff;
+  --secondary: #ececfa;
+  --secondary-foreground: #2f3264;
+  --muted: #e4e6f5;
+  --muted-foreground: #6a7099;
+  --border: #d8dbeb;
+  --input: #d0d3e4;
+  --ring: #5d4bff;
+  --radius: 18px;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-plus-jakarta);
+  --radius-lg: var(--radius);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  border-color: var(--border);
 }
 
 body {
-  background: var(--background);
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 80% -20%, rgba(91, 78, 255, 0.2), transparent 32%),
+    radial-gradient(circle at 12% 10%, rgba(91, 78, 255, 0.1), transparent 36%),
+    var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-plus-jakarta), sans-serif;
+}
+
+a {
+  color: inherit;
 }
